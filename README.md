@@ -1,25 +1,37 @@
-# py-secure-pass
-"A Python-based tool for password entropy analysis and leak detection using K-Anonymity."
-# 🛡️ PySecure-Vault: Password Intelligence Toolkit
+# 🛡️ PySecurePass
 
-A Python-based security tool designed for **GSoC 2026**. This project evaluates credential strength and identifies potential data breaches using industry-standard privacy protocols.
+PySecurePass is an open-source Python security utility designed to bridge the gap between user authentication and high-level cryptographic awareness. Engineered originally as a technical framework for the open-source community, this toolkit offers a multi-layered password auditing engine focusing on user privacy.
 
-## 🚀 Key Features
-* **Leak Detection:** Uses the 'Have I Been Pwned' API with **K-Anonymity** (SHA-1 hashing) to check for breaches without exposing the password.
-* **Entropy Analysis:** Calculates strength based on length and character diversity using Regular Expressions.
-* **Symmetric Encryption:** Demonstrates data protection using a Caesar Cipher.
+## 🚀 Key Technical Features
 
-## 💻 Installation & Usage
-1. Clone the repo: `git clone https://github.com/YOUR_USERNAME/py-secure-vault.git`
-2. Install dependencies: `pip install -r requirements.txt`
-3. Run the tool: `python main.py`
+### 1. Privacy-Preserving Leak Detection (K-Anonymity)
+The application verifies whether a credential has been exposed in historic data breaches without exposing the plaintext password to the external network. 
+* **Methodology:** The local machine hashes the input string using the **SHA-1** algorithm.
+* **Zero-Knowledge Architecture:** Only the first 5 characters of the hex digest prefix are dispatched to the *Have I Been Pwned* API. 
+* **Local Auditing:** The API returns a matching list of leaked hash suffixes, allowing PySecurePass to conduct a secure, 100% private local comparison.
 
-## 🛠️ Built With
-* **Python 3.x**
-* **Requests Library** (API integration)
-* **Hashlib** (Security hashing)
+### 2. Information Theory Strength Analysis
+Replaces generic, character-counting loops with mathematical evaluation using Shannon Entropy rules:
+$$E = L \times \log_2(R)$$
+Where $L$ represents string length and $R$ represents the evaluated size of the character pool (lowercase, uppercase, digits, and special characters isolated via Python's `re` module).
+
+### 3. Symmetric Cryptographic Demonstration
+Includes a modular implementation of a shift-based substitution cipher ($C = (P + K) \pmod N$) acting as a functional learning resource to demonstrate local security standards for data at rest.
 
 ---
-**Author:** [Your Name]  
-**University:** [Your University Name], BCA 1st Year  
-**GSoC Organization Target:** OWASP / The Honeynet Project
+
+## 🛠️ Installation & Execution
+
+### Prerequisites
+* Python 3.8 or higher
+* `requests` library for secure API handshakes
+
+### Step-by-Step Setup
+
+1. **Clone the Repository:**
+```bash
+   git clone [https://github.com/Jena000702/py-secure-pass.git](https://github.com/Jena000702/py-secure-pass.git)
+   cd py-secure-pass
+   pip install requests
+   python main.py
+   python -m unittest discover tests
